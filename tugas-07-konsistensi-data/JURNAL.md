@@ -1,3 +1,4 @@
+
 # Jurnal Proses — Tugas 7
 
 ## Diskusi pemilihan model konsistensi
