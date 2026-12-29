@@ -57,3 +57,5 @@ Service production tetap memakai branch `galang`. Branch `main` hanya untuk meng
 | 2026-12-29 | Claude Code | Isi jurnal, kumpulkan bukti, dan gabungkan ke `main` | Menyusun jurnal ini, menata folder `bukti/`, serta mengambil bukti 08 sampai 11 dari aplikasi live | Teks jurnal disusun oleh AI dari proses yang benar-benar terjadi |
 | 2026-12-29 | Claude (chat) | Lengkapi TODO di `app.py` | Mengisi route `/` (nama kelompok, waktu server) dan `/health` (status, timestamp) | Kode ditulis oleh AI |
 | 2026-12-29 | Claude (chat) | Analisis 1 (Vaylan): tanggung jawab kelompok vs platform | Membuat kerangka, lalu menulis tabel perbandingan dan 2 paragraf kesimpulan | Draf ditulis oleh AI berdasarkan `JURNAL.md` dan dokumentasi Railway |
+| 2026-12-29 | Claude (chat) | Analisis 2 (Kenzie): library OS khusus dan batas PaaS | Membuat kerangka, lalu menulis 4 paragraf dengan contoh Tesseract dan skenario FoodGo | Draf ditulis oleh AI berdasarkan dokumentasi Railway, Railpack, dan pytesseract |
+| 2026-12-29 | Claude (chat) | Lengkapi tabel Log Penggunaan AI | Menyusun baris log untuk pemakaian Claude (chat) dan melengkapi baris yang terpotong | Tabel disusun oleh AI |
