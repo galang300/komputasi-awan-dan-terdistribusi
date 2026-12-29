@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ nama_kelompok }}</title>
+<style>
+  :root { --kertas: #f3ead7; --tinta: #1b1713; --merah: #c3271b; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--kertas); color: var(--tinta);
+    font: 18px/1.5 "Trebuchet MS", "Segoe UI", Ubuntu, sans-serif;
+  }
+  header { background: var(--merah); color: var(--kertas); }
+  .isi { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+  h1 {
+    margin: 0 0 20px; font-family: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
+    font-weight: 700; font-size: clamp(3rem, 13vw, 9rem); line-height: 1;
+    overflow-wrap: anywhere;
+  }
+  h2 { margin: 0 0 12px; font-size: 1.25rem; }
+  p { margin: 0 0 12px; }
+  button {
+    font: inherit; font-weight: 700; min-height: 48px; padding: 8px 22px; cursor: pointer;
+    border: 3px solid var(--tinta); background: var(--tinta); color: var(--kertas);
+  }
+  button:hover { background: var(--kertas); color: var(--tinta); }
+  button:active { transform: translateY(2px); }
+  button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .kolom { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px; }
+  #jam { font-size: 3.5rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--tinta); }
+  li { padding: 14px 0; border-bottom: 1px solid var(--tinta); font-size: 1.25rem; }
+  #hasil { margin-top: 16px; min-height: 3em; overflow-wrap: anywhere; }
+  #hasil.gagal { color: var(--merah); font-weight: 700; }
+  @keyframes guncang { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  .guncang { animation: guncang .12s 3; }
+  @media (prefers-reduced-motion: reduce) { .guncang { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="isi">
+    <h1 id="nama">{{ nama_kelompok }}</h1>
+    <button id="teriak" type="button">Teriakkan lebih keras</button>
+  </div>
+</header>
+<main class="isi">
+  <div class="kolom">
+    <section>
+      <h2>Waktu server</h2>
+      <div id="jam">{{ waktu.strftime("%H:%M:%S") }}</div>
+      <p id="tanggal">{{ waktu.strftime("%d-%m-%Y") }}</p>
+      <button id="cek" type="button">Cek kondisi server</button>
+      <p id="hasil" role="status"></p>
+    </section>
+    <section>
+      <h2>Anggota kelompok</h2>
+      <ul>
+        {% for nama in anggota %}<li>{{ nama }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</main>
+<script>
+  const el = (id) => document.getElementById(id);
+
+  // Jam mengikuti waktu server, bukan jam perangkat pengunjung.
+  // Akhiran "Z" membuat angka jam tidak digeser zona waktu browser.
+  let awalServer = Date.parse({{ waktu.isoformat(timespec="milliseconds")|tojson }} + "Z");
+  let awalLokal = performance.now();
+  function perbaruiJam() {
+    const [tgl, jam] = new Date(awalServer + performance.now() - awalLokal).toISOString().split("T");
+    el("jam").textContent = jam.slice(0, 8);
+    el("tanggal").textContent = tgl.split("-").reverse().join("-");
+  }
+  perbaruiJam();
+  setInterval(perbaruiJam, 250);
+
+  el("cek").addEventListener("click", async () => {
+    const hasil = el("hasil");
+    el("cek").disabled = true;
+    hasil.className = "";
+    hasil.textContent = "Memeriksa...";
+    const mulai = performance.now();
+    try {
+      const res = await fetch("/health", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const durasi = Math.round(performance.now() - mulai);
+      awalServer = Date.parse(data.timestamp.slice(0, 23) + "Z");
+      awalLokal = performance.now();
+      hasil.textContent = `Status: ${data.status}. Server menjawab dalam ${durasi} ms.`;
+    } catch (err) {
+      hasil.className = "gagal";
+      hasil.textContent = `Server tidak bisa dihubungi (${err.message}). Coba lagi sebentar lagi.`;
+    } finally {
+      el("cek").disabled = false;
+    }
+  });
+
+  const namaAsli = el("nama").textContent;
+  let tambahan = 0;
+  el("teriak").addEventListener("click", () => {
+    tambahan = (tambahan + 1) % 8;
+    el("nama").textContent = namaAsli + "!".repeat(tambahan);
+    el("nama").classList.remove("guncang");
+    void el("nama").offsetWidth;
+    el("nama").classList.add("guncang");
+  });
+</script>
+</body>
+</html>

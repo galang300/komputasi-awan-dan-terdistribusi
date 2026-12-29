@@ -4,20 +4,26 @@ Tugas 12 - Aplikasi Flask sederhana untuk dideploy ke platform PaaS.
 
 import os
 import datetime
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
 
-NAMA_KELOMPOK = "TODO: isi nama kelompok kalian"
+NAMA_KELOMPOK = "SAYA AKAN LAWANN!!!"
+ANGGOTA = [
+    "Giriputra Galang Samudra",
+    "Vaylan Christopher",
+    "Shaqeel Kenzie Ramadhansyah Dirganthara",
+]
 
 
 @app.route("/")
 def index():
     # Waktu diambil di dalam fungsi agar selalu diperbarui setiap request.
-    waktu_server = datetime.datetime.now().strftime("%d-%m-%Y %H:%M:%S")
-    return (
-        f"<h1>Kelompok: {NAMA_KELOMPOK}</h1>"
-        f"<p>Waktu server: {waktu_server}</p>"
+    return render_template(
+        "index.html",
+        nama_kelompok=NAMA_KELOMPOK,
+        anggota=ANGGOTA,
+        waktu=datetime.datetime.now(),
     )
 
 
