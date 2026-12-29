@@ -1,0 +1,25 @@
+Pengecekan aplikasi live, 29-12-2026 12:53:14 WIB
+
+$ curl -sI -X GET https://komputasi-awan-dan-terdistribusi-production.up.railway.app/
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+date: Tue, 29 Dec 2026 05:53:11 GMT
+server: railway-hikari
+content-length: 4698
+
+$ curl -sI -X GET https://komputasi-awan-dan-terdistribusi-production.up.railway.app/health
+HTTP/2 200 
+content-type: application/json
+date: Tue, 29 Dec 2026 05:53:12 GMT
+server: railway-hikari
+content-length: 57
+
+$ curl -sI -X GET https://komputasi-awan-dan-terdistribusi-production.up.railway.app/static/saya-akan-lawan.mp3
+HTTP/2 200 
+content-type: audio/mpeg
+date: Tue, 29 Dec 2026 05:53:12 GMT
+server: railway-hikari
+content-length: 278437
+
+$ curl -s https://komputasi-awan-dan-terdistribusi-production.up.railway.app/health
+{"status":"ok","timestamp":"2026-12-29T12:53:12.912760"}
