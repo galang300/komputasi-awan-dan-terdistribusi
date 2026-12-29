@@ -66,6 +66,23 @@ Perbedaan terbesar ada di lapisan bawah. Pada IaaS, kelompok menerima server kos
 
 Namun, PaaS tidak mengambil alih semua tanggung jawab. Build kedua kami gagal karena ada spasi di awal isian Root Directory. Railway menjalankan persis yang kami isi, jadi kesalahan konfigurasi tetap harus kami temukan sendiri dari log. Keamanan kode, pemilihan dependensi, dan penyimpanan rahasia juga tetap milik kami. Inilah inti *Shared Responsibility*: batasnya bergeser ke atas, tetapi tidak hilang. Sebagai gantinya, kami kehilangan sebagian kendali, misalnya tidak bisa mengatur kernel atau sistem host, dan bergantung pada fitur, harga, serta ketersediaan Railway.
 
+## Analisis 2: Library Sistem Operasi Khusus dan Batas PaaS
+Library di `requirements.txt` dipasang oleh `pip` ke lingkungan Python, sedangkan library sistem operasi dipasang oleh pengelola paket OS seperti `apt`. Keduanya sering saling bergantung. Contohnya `pytesseract`, library Python untuk membaca teks dari gambar. Paket ini hanya perantara, sedangkan pekerjaan utamanya dilakukan program Tesseract OCR yang harus terpasang di sistem. Menulis `pytesseract` di `requirements.txt` saja tidak membuat Tesseract ikut terpasang.
+
+Waktu munculnya error bergantung pada jenis library. Jika library OS dibutuhkan untuk mengompilasi paket Python, build akan gagal dan aplikasi tidak pernah naik. Pada `pytesseract`, build justru bisa berhasil karena paket Python-nya terpasang normal. Error `TesseractNotFoundError` baru muncul saat fitur OCR dipanggil. Kasus kedua lebih berbahaya, karena endpoint `/health` tetap menjawab `ok` walaupun salah satu fitur sebenarnya rusak.
+
+Kebutuhan seperti ini belum tentu mengharuskan pindah platform. Di Railway, paket `apt` bisa ditambahkan lewat variabel `RAILPACK_BUILD_APT_PACKAGES` untuk tahap build atau `RAILPACK_DEPLOY_APT_PACKAGES` untuk image akhir. Jika kebutuhannya lebih rumit, kami bisa memakai Dockerfile sendiri. Batasnya ada di kernel. Kontainer membawa library dan programnya sendiri, tetapi tetap memakai kernel milik host. Karena itu, kontainer custom cukup untuk Tesseract atau FFmpeg, tetapi tidak cukup untuk driver yang harus dimuat sebagai modul kernel. Untuk kebutuhan itu, IaaS dengan VM lebih tepat karena kami memegang kernel OS-nya.
+
+Misalnya FoodGo ingin menambahkan fitur yang membaca total belanja dari foto struk. Kami akan memilih kontainer custom dengan Dockerfile yang memasang Tesseract dan tetap menjalankannya di Railway. Alasannya, versi Tesseract bisa dikunci, lingkungan lokal dan produksi menjadi sama, serta HTTPS dan deploy tetap diurus platform. Kekurangannya, ukuran image bertambah, build lebih lama, dan pembaruan keamanan base image kini menjadi tanggung jawab kami. Jika kelak FoodGo membutuhkan driver kernel khusus, misalnya untuk perangkat keras tertentu, barulah layanan itu dipindahkan ke IaaS.
+
+### Referensi
+
+- Railway, Build Configuration: https://docs.railway.com/builds/build-configuration
+- Railway, Public Networking: https://docs.railway.com/reference/public-networking
+- Railway, Security (Shared responsibility): https://docs.railway.com/enterprise/security
+- Railpack, Installing Additional Packages: https://railpack.com/guides/installing-packages/
+- pytesseract: https://pypi.org/project/pytesseract
+
 
 ## Struktur Submission
 
