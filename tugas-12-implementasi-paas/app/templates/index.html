@@ -103,7 +103,11 @@
 
   const namaAsli = el("nama").textContent;
   let tambahan = 0;
+  const suara = new Audio({{ url_for("static", filename="saya-akan-lawan.mp3")|tojson }});
   el("teriak").addEventListener("click", () => {
+    // Putar dari awal setiap kali tombol ditekan.
+    suara.currentTime = 0;
+    suara.play().catch((err) => console.error("Suara gagal diputar:", err));
     tambahan = (tambahan + 1) % 8;
     el("nama").textContent = namaAsli + "!".repeat(tambahan);
     el("nama").classList.remove("guncang");
