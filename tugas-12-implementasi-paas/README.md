@@ -50,6 +50,23 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
 
+## Analisis 1: Tanggung Jawab Kelompok vs Platform
+| Aspek | IaaS (Tugas 11) | PaaS (Railway) | Bukti dari proyek kami |
+|---|---|---|---|
+| OS dan patching | **Kelompok**: memilih image OS, memperbarui paket, memasang patch keamanan | **Platform**: server dan sistem dasarnya dikelola Railway | Tidak ada satu pun langkah pengaturan OS di `JURNAL.md` |
+| Runtime Python dan web server | **Kelompok**: memasang Python dan web server, lalu mengaturnya sebagai service | **Berbagi**: Railway memasang Python, kelompok memilih gunicorn dan mengisi start command | Python 3.13 terdeteksi otomatis (`bukti/06-deploy-berhasil-active.png`) |
+| Port dan jaringan | **Kelompok**: mengatur firewall, membuka port, mengelola alamat IP | **Berbagi**: Railway memberi nilai `PORT` dan mengarahkan trafik, aplikasi wajib mendengarkan di port itu | Start command `gunicorn app:app --bind 0.0.0.0:$PORT` |
+| HTTPS/TLS | **Kelompok**: memasang sertifikat dan memperpanjangnya | **Platform**: sertifikat diterbitkan dan diperpanjang otomatis | Domain dibuat lewat Networking dan langsung memakai `https://` (`bukti/07-aplikasi-live-versi-awal.png`) |
+| Deploy ulang dan restart | **Kelompok**: masuk ke server, menarik kode baru, me-restart service | **Berbagi**: Railway menjalankan build dan deploy, kelompok menentukan branch dan healthcheck | Branch `galang`, healthcheck path `/health` |
+| Kode, dependensi, konfigurasi | **Kelompok** | **Kelompok** | Build gagal karena spasi di Root Directory (`bukti/05-build-log-spasi-root-directory.png`) |
+
+### Kesimpulan
+
+Perbedaan terbesar ada di lapisan bawah. Pada IaaS, kelompok menerima server kosong, sehingga pembaruan OS, pemasangan Python, pengaturan firewall, dan sertifikat HTTPS menjadi pekerjaan sendiri. Di Railway, kami tidak pernah masuk ke server. Kami cukup menghubungkan repo GitHub, mengisi Root Directory, start command, dan healthcheck, lalu membuat domain. Versi Python dikenali dari kode dan HTTPS langsung aktif. Untuk FoodGo, waktu yang biasanya habis untuk merawat server bisa dipakai menulis fitur.
+
+Namun, PaaS tidak mengambil alih semua tanggung jawab. Build kedua kami gagal karena ada spasi di awal isian Root Directory. Railway menjalankan persis yang kami isi, jadi kesalahan konfigurasi tetap harus kami temukan sendiri dari log. Keamanan kode, pemilihan dependensi, dan penyimpanan rahasia juga tetap milik kami. Inilah inti *Shared Responsibility*: batasnya bergeser ke atas, tetapi tidak hilang. Sebagai gantinya, kami kehilangan sebagian kendali, misalnya tidak bisa mengatur kernel atau sistem host, dan bergantung pada fitur, harga, serta ketersediaan Railway.
+
+
 ## Struktur Submission
 
 ```
