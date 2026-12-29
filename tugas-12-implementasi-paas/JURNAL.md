@@ -55,3 +55,5 @@ Service production tetap memakai branch `galang`. Branch `main` hanya untuk meng
 | 2026-12-29 | Claude Code | Isi nama kelompok dan anggota, buat tampilan lebih interaktif | Menulis `templates/index.html` dan mengubah `app.py` | Kode ditulis oleh AI; nama kelompok, anggota, dan permintaan fitur dari kelompok |
 | 2026-12-29 | Claude Code | Putar suara saat tombol "Teriakkan lebih keras" ditekan | Memindahkan MP3 ke `static/` dan menulis kode pemutarnya | Kode ditulis oleh AI; file suara dan ide dari kelompok |
 | 2026-12-29 | Claude Code | Isi jurnal, kumpulkan bukti, dan gabungkan ke `main` | Menyusun jurnal ini, menata folder `bukti/`, serta mengambil bukti 08 sampai 11 dari aplikasi live | Teks jurnal disusun oleh AI dari proses yang benar-benar terjadi |
+| 2026-12-29 | Claude (chat) | Lengkapi TODO di `app.py` | Mengisi route `/` (nama kelompok, waktu server) dan `/health` (status, timestamp) | Kode ditulis oleh AI |
+| 2026-12-29 | Claude (chat) | Analisis 1 (Vaylan): tanggung jawab kelompok vs platform | Membuat kerangka, lalu menulis tabel perbandingan dan 2 paragraf kesimpulan | Draf ditulis oleh AI berdasarkan `JURNAL.md` dan dokumentasi Railway |
