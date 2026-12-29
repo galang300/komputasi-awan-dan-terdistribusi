@@ -2,6 +2,14 @@
 
 **Materi terkait:** Platform as a Service (PaaS).
 
+## Anggota Kelompok
+
+| Nama | NIM | Kontribusi |
+|---|---|---|
+| Giriputra Galang Samudra | 103072400131 | ... |
+| Vaylan Christopher | 103072400154 | ... |
+| Shaqeel Kenzie Ramadhansyah Dirganthara | 103072400061 | ... |
+
 ## Studi Kasus
 
 Pengembang FoodGo ingin fokus menulis **kode aplikasi Python** tanpa mau mengurus sistem operasi server, *patching* keamanan, atau konfigurasi web server — inilah nilai jual utama PaaS dibanding IaaS (Tugas 11).

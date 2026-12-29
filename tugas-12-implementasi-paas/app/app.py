@@ -13,15 +13,21 @@ NAMA_KELOMPOK = "TODO: isi nama kelompok kalian"
 
 @app.route("/")
 def index():
-    # TODO 1: kembalikan response yang menampilkan NAMA_KELOMPOK dan
-    # waktu server saat ini (datetime.datetime.now()).
-    return f"TODO: tampilkan info kelompok - {NAMA_KELOMPOK}"
+    # Waktu diambil di dalam fungsi agar selalu diperbarui setiap request.
+    waktu_server = datetime.datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+    return (
+        f"<h1>Kelompok: {NAMA_KELOMPOK}</h1>"
+        f"<p>Waktu server: {waktu_server}</p>"
+    )
 
 
 @app.route("/health")
 def health():
-    # TODO 2: kembalikan JSON status sehat, mis. {"status": "ok", "timestamp": ...}
-    return jsonify({"status": "TODO"})
+    # Dipakai untuk mengecek apakah aplikasi masih berjalan.
+    return jsonify({
+        "status": "ok",
+        "timestamp": datetime.datetime.now().isoformat(),
+    })
 
 
 if __name__ == "__main__":
